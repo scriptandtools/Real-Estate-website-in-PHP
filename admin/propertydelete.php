@@ -1,5 +1,11 @@
 <?php
+session_start();
 include("config.php");
+if(!isset($_SESSION['auser']))
+{
+	header("location:index.php");
+	exit;
+}
 $pid = $_GET['id'];
 $sql = "DELETE FROM property WHERE pid = {$pid}";
 $result = mysqli_query($con, $sql);

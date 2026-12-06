@@ -4,7 +4,7 @@
 	$error="";
 	if(isset($_POST['login']))
 	{
-		$user=$_REQUEST['user'];
+		$user=mysqli_real_escape_string($con, $_REQUEST['user']);
 		$pass=$_REQUEST['pass'];
 		$pass= sha1($pass);
 		

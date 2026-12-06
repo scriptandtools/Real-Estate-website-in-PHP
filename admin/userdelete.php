@@ -1,5 +1,11 @@
 <?php
+session_start();
 include("config.php");
+if(!isset($_SESSION['auser']))
+{
+	header("location:index.php");
+	exit;
+}
 $uid = $_GET['id'];
 
 // view code//
