@@ -1,5 +1,11 @@
 <?php 
+session_start();
 include("config.php");
+if(!isset($_SESSION['auser']))
+{
+	header("location:index.php");
+	exit;
+}
 $error="";
 $msg="";
 if(isset($_REQUEST['insert']))

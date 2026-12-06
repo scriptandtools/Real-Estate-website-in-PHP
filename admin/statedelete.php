@@ -1,5 +1,11 @@
 <?php
+session_start();
 include("config.php");
+if(!isset($_SESSION['auser']))
+{
+	header("location:index.php");
+	exit;
+}
 $sid = $_GET['id'];
 $sql = "DELETE FROM state WHERE sid = {$sid}";
 $result = mysqli_query($con, $sql);
